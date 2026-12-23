@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!requirements.txt
+!pytest.ini
+!runner.py
