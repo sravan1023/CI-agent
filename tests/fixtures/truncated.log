@@ -1,0 +1,5 @@
+============================= test session starts ==============================
+____________________________ test_exact_threshold _____________________________
+>       assert qualifies_for_free_shipping(5000)
+E       assert False
+tests/test_shipping.py:9: AssertionError

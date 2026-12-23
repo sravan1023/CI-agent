@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3">
+    <testcase classname="tests.test_shipping" name="test_below_threshold" />
+    <testcase classname="tests.test_shipping" name="test_exact_threshold">
+      <failure message="assert False">tests/test_shipping.py:9: AssertionError</failure>
+    </testcase>
+    <testcase classname="tests.test_shipping" name="test_above_threshold" />
+  </testsuite>
+</testsuites>

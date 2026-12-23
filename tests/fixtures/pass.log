@@ -1,0 +1,6 @@
+Job name: python-tests
+##[group]Run python -m pytest
+##[endgroup]
+...                                                                      [100%]
+3 passed in 0.02s
+Job conclusion: success

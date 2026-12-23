@@ -1,0 +1,19 @@
+2026-01-01T08:00:00.0000000Z Job name: python-tests
+2026-01-01T08:00:01.0000000Z ##[group]Run python -m pytest -q
+2026-01-01T08:00:01.0000000Z python -m pytest -q
+2026-01-01T08:00:01.0000000Z ##[endgroup]
+2026-01-01T08:00:02.0000000Z .F.                                                                      [100%]
+2026-01-01T08:00:02.0000000Z =================================== FAILURES ===================================
+2026-01-01T08:00:02.0000000Z _____________________________ test_exact_threshold _____________________________
+2026-01-01T08:00:02.0000000Z
+2026-01-01T08:00:02.0000000Z     def test_exact_threshold():
+2026-01-01T08:00:02.0000000Z >       assert qualifies_for_free_shipping(5000)
+2026-01-01T08:00:02.0000000Z E       assert False
+2026-01-01T08:00:02.0000000Z
+2026-01-01T08:00:02.0000000Z tests/test_shipping.py:9: AssertionError
+2026-01-01T08:00:02.0000000Z =========================== short test summary info ============================
+2026-01-01T08:00:02.0000000Z FAILED tests/test_shipping.py::test_exact_threshold - assert False
+2026-01-01T08:00:02.0000000Z FAILED tests/test_shipping.py::test_exact_threshold - assert False
+2026-01-01T08:00:02.0000000Z 1 failed, 2 passed in 0.03s
+2026-01-01T08:00:02.0000000Z ##[error]Process completed with exit code 1.
+2026-01-01T08:00:03.0000000Z Job conclusion: failure

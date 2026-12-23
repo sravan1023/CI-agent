@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_example.py ___________________
+tests/test_example.py:1: in <module>
+E   SyntaxError: invalid syntax
+=========================== short test summary info ============================
+ERROR tests/test_example.py - SyntaxError: invalid syntax
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.05s ===============================
