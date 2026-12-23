@@ -1,0 +1,1 @@
+"""Local CI failure analysis."""
