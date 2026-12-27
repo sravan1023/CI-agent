@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ci-investigation-agent"
+version = "0.1.0"
+description = "Read saved CI failures and report the evidence."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.10,<3", "defusedxml>=0.7,<1", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+github = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "httpx>=0.28,<1", "PyJWT[crypto]>=2.10,<3"]
+test = ["pytest>=8,<10", "ci-investigation-agent[github]"]
+
+[project.scripts]
+ci-debug = "ci_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
