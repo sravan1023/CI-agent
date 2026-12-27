@@ -1,5 +1,6 @@
 import asyncio
 import json
+import time
 
 import httpx
 import pytest
@@ -35,8 +36,11 @@ def add_job(store, repo, job_id, branch, diagnosis, fix):
 def dashboard(tmp_path):
     db = tmp_path / "history.sqlite"
     store = GitHubStore(db)
+    now = time.time()
     for repo, diagnosis, fix in [(1, "confirmed", "verified"), (2, "confirmed", "failed"),
                                  (3, "inconclusive", "none"), (4, "blocked", "none"), (5, "confirmed", "none")]:
+        updated = now if repo in (1, 4) else now - 60
+        store.clock = lambda: updated
         add_job(store, repo, repo + 10, "private" if repo == 2 else "main", diagnosis, fix)
     viewers = Viewers.validate_json(json.dumps({
         "reader": {"token": TOKEN, "repositories": [1, 3, 4, 5]},
@@ -72,9 +76,12 @@ def test_requires_identity_and_filters_before_pagination(dashboard):
     assert response.status_code == 200 and "no-store" in response.headers["cache-control"]
     assert "private" not in response.text and "project-2" not in response.text
     result = response.json()
-    assert [item["repository_id"] for item in result["items"]] == ["3", "1"]
+    first = dashboard(URL + "?size=2").json()
+    assert [item["repository_id"] for item in first["items"]] == ["4", "1"]
+    assert [item["repository_id"] for item in result["items"]] == ["5", "3"]
     assert result["counts"] == {"total": 4, "verified": 1, "failed": 0, "confirmed": 2}
     assert dashboard(URL + "?q=checkout&branch=main&status=verified").json()["items"][0]["id"] == "1-3-4-11"
+    assert dashboard(URL + "?q=%20MaIn%20&status=verified").json()["items"][0]["id"] == "1-3-4-11"
 
 
 def test_activity_uses_filtered_history_before_pagination(dashboard):

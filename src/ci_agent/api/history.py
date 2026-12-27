@@ -163,8 +163,12 @@ class History:
         if branch:
             filters.append("branch=?")
             parameters.append(branch)
+        search = search.strip()
         if search:
-            filters.append("instr(lower(coalesce(job,'') || ' ' || repository || ' ' || coalesce(sha,'') || ' ' || run_id),lower(?))>0")
+            filters.append("""
+                instr(lower(coalesce(job,'') || ' ' || repository || ' ' || coalesce(branch,'')
+                            || ' ' || coalesce(sha,'') || ' ' || run_id), lower(?))>0
+            """)
             parameters.append(search)
         if status:
             filters.append("""(state=? OR completeness=? OR EXISTS (
@@ -202,7 +206,7 @@ class History:
                   count(*) FILTER (WHERE EXISTS (SELECT 1 FROM json_each(outcomes) WHERE json_extract(value,'$.fix')='verified')) AS verified,
                   count(*) FILTER (WHERE EXISTS (SELECT 1 FROM json_each(outcomes) WHERE json_extract(value,'$.fix')='failed')) AS failed
                 FROM jobs""" + where, parameters).fetchone()
-            rows = db.execute(source + "SELECT * FROM jobs" + where + " ORDER BY id DESC LIMIT ? OFFSET ?",
+            rows = db.execute(source + "SELECT * FROM jobs" + where + " ORDER BY updated_at DESC, id DESC LIMIT ? OFFSET ?",
                               [*parameters, size, (page - 1) * size])
             items = [_summary(row) for row in rows]
         return {

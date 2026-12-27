@@ -8,6 +8,10 @@ test('missing job and a temporary history error', async ({ page }) => {
   await expect(page.getByText('Could not load investigations')).toBeVisible()
   await page.getByRole('button', {name: 'Retry'}).click()
   await expect(page.locator('.job')).toHaveCount(10)
+  await page.goto('/?repository=1&page=99')
+  await page.getByRole('button', {name: 'Go to page 1'}).click()
+  await expect(page).toHaveURL(/\?repository=1$/)
+  await expect(page.locator('.job')).toHaveCount(4)
 })
 
 for (const width of [1440, 390]) {

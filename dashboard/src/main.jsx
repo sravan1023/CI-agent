@@ -101,6 +101,7 @@ function History({ data, refresh, loading, query, change }) {
   const day = params.get('day')
   const { total } = data.counts
   const pages = Math.max(1, Math.ceil(total / 10))
+  const pastLastPage = total > 0 && page > pages
   function update(name, value, replace=false) {
     if (name === 'repository') params.delete('branch')
     if (name !== 'page') params.delete('page')
@@ -140,7 +141,7 @@ function History({ data, refresh, loading, query, change }) {
     <section className="panel listing" aria-busy={loading}>
       <div className="filters">
         <label className="search"><Search size={17}/>
-          <input type="search" aria-label="Search investigations" placeholder="Search jobs, repos, or commits" maxLength={128}
+          <input type="search" aria-label="Search investigations" placeholder="Search jobs, repos, branches, or commits" maxLength={128}
             value={search} onChange={event => setSearch(event.target.value)}/>
         </label>
         <Filter name="repository" icon={BookOpen} label="All repositories" choices={data.repositories}
@@ -159,9 +160,15 @@ function History({ data, refresh, loading, query, change }) {
         <span>Diagnosis</span><span>Fix</span><span>Updated</span></div>
       {data.items.map(item => <Job item={item} key={item.id} query={query} repositories={data.repositories}/>)}
       {!data.items.length && <div className="empty"><FileSearch size={32}/>
-        <h2>{filtered ? 'No matching investigations' : page > 1 ? 'No jobs on this page' : 'No investigations yet'}</h2>
-        {filtered || page > 1 ? <button className="link" onClick={reset}>Show all investigations <ArrowRight size={15}/></button>
-          : <p>Failed jobs from enrolled workflows will appear here.</p>}</div>}
+        {pastLastPage ? <>
+          <h2>No jobs on this page</h2>
+          <button className="link" onClick={() => update('page', pages)}>Go to page {pages} <ArrowRight size={15}/></button>
+        </> : <>
+          <h2>{filtered ? 'No matching investigations' : 'No investigations yet'}</h2>
+          {filtered ? <button className="link" onClick={reset}>Show all investigations <ArrowRight size={15}/></button>
+            : <p>Failed jobs from enrolled workflows will appear here.</p>}
+        </>}
+      </div>}
       <footer><span aria-live="polite">{data.items.length ? ((page-1)*10+1) + '–' + ((page-1)*10 + data.items.length) + ' of ' + total : '0 results'}</span>
         <div className="pager">
           <button className="button" disabled={page <= 1 || loading} onClick={() => update('page', page-1)} aria-label="Previous page"><ChevronLeft size={16}/></button>
